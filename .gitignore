@@ -1,0 +1,11 @@
+**/node_modules/
+**/dist/
+**/.angular/
+**/out-tsc/
+**/bin/
+**/obj/
+**/__pycache__/
+**/.venv/
+**/.env
+*.user
+*.suo

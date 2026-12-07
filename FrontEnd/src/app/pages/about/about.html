@@ -1,0 +1,77 @@
+<section class="about-hero">
+  <div class="hero-text">
+    <span class="eyebrow">SOBRE A PLATAFORMA</span>
+    <h1>Os preços do atacado reunidos em um só lugar</h1>
+    <p>O Comparador Atacadista junta os preços publicados por diferentes atacadistas para que pequenos comerciantes comparem antes de comprar, sem precisar visitar cada loja ou site.</p>
+    <a class="primary-link" routerLink="/pesquisa">Começar a pesquisar →</a>
+  </div>
+  <div class="hero-card">
+    <span class="card-label">Feito para</span>
+    <ul class="audience">
+      @for(a of audience; track a){<li>{{a}}</li>}
+    </ul>
+    <p>Negócios que repõem insumos com frequência e sentem cada centavo na margem.</p>
+  </div>
+</section>
+
+<section class="about-block problem">
+  <div class="block-head">
+    <span class="eyebrow">POR QUE EXISTE</span>
+    <h2>Pesquisar preço no atacado ainda leva dias</h2>
+  </div>
+  <div class="problem-grid">
+    <p>Cada atacadista tem seu próprio site, com organização, nomes e embalagens diferentes. Para descobrir quem vende mais barato, o comerciante precisa consultar várias fontes ou ir pessoalmente a cada loja e comparar os valores à mão.</p>
+    <div class="figures">
+      <div><strong>80%</strong><span>levam dias para decidir qual fornecedor tem o melhor preço</span></div>
+      <div><strong>100%</strong><span>precisam ir pessoalmente aos locais de venda para pesquisar</span></div>
+    </div>
+  </div>
+  <p class="source-note">Questionário aplicado a 30 comerciantes do ramo alimentício no entorno da Universidade Vila Velha (2026).</p>
+</section>
+
+<section class="about-block">
+  <div class="block-head">
+    <span class="eyebrow">COMO FUNCIONA</span>
+    <h2>Da página do fornecedor até a sua comparação</h2>
+  </div>
+  <ol class="flow">
+    @for(s of steps; track s.title; let i = $index){
+      <li><span class="num">{{i + 1}}</span><b>{{s.title}}</b><p>{{s.text}}</p></li>
+    }
+  </ol>
+</section>
+
+<section class="about-block">
+  <div class="block-head">
+    <span class="eyebrow">O QUE VOCÊ PODE FAZER</span>
+    <h2>Recursos da plataforma</h2>
+  </div>
+  <div class="features">
+    @for(f of features; track f.title){
+      <a class="feature" [routerLink]="f.link"><b>{{f.title}}</b><span>{{f.text}}</span><i>→</i></a>
+    }
+  </div>
+</section>
+
+<section class="about-block two-col">
+  <div class="limits">
+    <span class="eyebrow">IMPORTANTE SABER</span>
+    <h2>Limites da plataforma</h2>
+    <ul>
+      @for(l of limits; track l){<li>{{l}}</li>}
+    </ul>
+  </div>
+  <div class="academic">
+    <span class="eyebrow">PROJETO ACADÊMICO</span>
+    <h2>Trabalho de Conclusão de Curso</h2>
+    <p>Desenvolvido como TCC do curso de Ciência da Computação da Universidade Vila Velha (UVV), em 2026.</p>
+    <dl>
+      <div><dt>Autor</dt><dd>Paulo Victor Rangel da Silva Cruz</dd></div>
+      <div><dt>Orientador</dt><dd>Prof. Wayner Marcelino</dd></div>
+    </dl>
+    <span class="card-label">Tecnologias</span>
+    <ul class="stack">
+      @for(t of stack; track t){<li>{{t}}</li>}
+    </ul>
+  </div>
+</section>

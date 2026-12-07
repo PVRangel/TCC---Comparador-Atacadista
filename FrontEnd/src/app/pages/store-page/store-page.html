@@ -1,0 +1,65 @@
+<section class="content-wrap" [class]="'page-'+page">
+  @if(errorMessage()){<p class="empty-state">{{errorMessage()}}</p>}
+  @switch(page){
+    @case('search'){
+      <div class="page-heading"><div><span class="eyebrow">ENCONTRE O QUE PRECISA</span><h1>Pesquisa de produtos</h1><p>Pesquise por nome, marca ou palavra-chave e veja os resultados coletados.</p></div></div>
+      <div class="search-panel"><div class="search-box"><span>⌕</span><input [(ngModel)]="query" (keyup.enter)="search()" placeholder="Digite um produto, marca ou categoria..."/><button (click)="search()">Buscar</button></div><div class="chips">@for(c of categories.slice(0,6);track c){<button (click)="selectCategory(c)">{{c}}</button>}</div></div>
+      <div class="results-header"><div><h2>Resultados da pesquisa</h2><p>{{results().length}} ofertas encontradas</p></div><a class="source-note compare-shortcut" routerLink="/comparacao">Comparar ofertas por fornecedor →</a></div>
+      @if(products.usingDemo()){<p class="demo-disclaimer">Modo demonstração (somente em desenvolvimento): a API não respondeu e os itens abaixo são exemplos, não preços reais.</p>}
+      @if(message()){<p class="empty-state">{{message()}}</p>}
+      <div class="flip-grid">
+        @for(item of results(); track item.id){
+          <article class="flip-card" tabindex="0" (click)="toggleCard(item.id)" [class.is-flipped]="flippedIds().includes(item.id)" aria-label="Card de oferta. Passe o mouse ou toque para ver informações complementares.">
+            <div class="flip-inner">
+              <div class="flip-face flip-front"><div class="product-photo">@if(item.imageUrl){<img [src]="item.imageUrl" [alt]="item.productName"/>}@else{<div class="photo-placeholder" role="img" [attr.aria-label]="'Imagem não disponível: ' + item.productName"><span aria-hidden="true">{{categoryIcon(item.category)}}</span><small>Imagem não disponível</small></div>}</div><div class="front-copy"><span class="supplier-label">{{item.supplier}}</span><h3>{{item.productName}}</h3><p class="package">{{item.packageQuantity}}</p><strong class="price">{{item.price | currency:'BRL'}}</strong></div><span class="flip-hint">Passe o mouse para virar ↻</span></div>
+              <div class="flip-face flip-back"><span class="back-kicker">INFORMAÇÕES COMPLEMENTARES</span><dl><div><dt>Marca</dt><dd>{{item.brand}}</dd></div><div><dt>Preço por unidade</dt><dd>{{item.unitPrice}}</dd></div><div><dt>Disponibilidade</dt><dd>{{item.availability}}</dd></div><div><dt>Coletado em</dt><dd>{{item.collectedAt}}</dd></div><div><dt>Categoria</dt><dd>{{item.category}}</dd></div></dl><a [href]="item.productUrl" target="_blank" rel="noopener" (click)="$event.stopPropagation()">Acessar oferta do fornecedor ↗</a><button type="button" class="fav-toggle" (click)="toggleFavorite(item, $event)">{{isFavorite(item) ? '♥ Remover dos favoritos' : '♡ Salvar nos favoritos'}}</button><span class="flip-hint">Toque para voltar ↻</span></div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+    @case('comparison'){
+      <div class="page-heading"><div><span class="eyebrow">DECIDA COM MAIS INFORMAÇÃO</span><h1>Comparação de preços</h1><p>Os mesmos produtos são agrupados para comparar ofertas entre fornecedores.</p></div></div>
+      @for(group of comparisonGroups; track group.key){<section class="comparison-group"><div class="group-title"><div><span class="eyebrow">PRODUTO E EMBALAGEM EQUIVALENTES</span><h2>{{group.name}}</h2><p class="group-subtitle">{{group.brand}} · {{group.packageQuantity}}</p></div><span class="offer-count">{{group.offers.length}} fornecedores</span></div><div class="comparison-table"><div class="table-head"><span>Fornecedor</span><span>Embalagem</span><span>Preço</span><span>Preço unitário</span><span></span></div>@for(item of group.offers;track item.id;let i=$index){<div class="table-row" [class.best-offer]="i===0"><strong>{{item.supplier}}</strong><span>{{item.packageQuantity}}</span><b>{{item.price | currency:'BRL'}}</b><span>{{item.unitPrice}}</span><a [routerLink]="['/produto',item.id]">Detalhes</a>@if(i===0){<small class="best-label">Menor preço</small>}</div>}</div><p class="comparison-footnote">Compare apenas embalagens e versões equivalentes. O menor preço total nem sempre representa o menor preço por kg ou litro.</p></section>}
+    }
+    @case('categories'){
+      <div class="page-heading"><div><span class="eyebrow">NAVEGUE PELOS PRODUTOS</span><h1>Categorias</h1><p>Encontre rapidamente os produtos utilizados no seu negócio.</p></div></div><div class="category-grid">@for(c of categories;track c;let i=$index){<button class="category-tile" (click)="selectCategory(c)"><span class="category-icon">{{['🍝','🥛','🍚','🥤','🥩','🫒','🧽','🧴','🛒','❄️'][i]}}</span><strong>{{c}}</strong><span>Ver produtos →</span></button>}</div>
+    }
+    @case('details'){
+      @if(detailOffer(); as detail){
+        <a class="back-link" routerLink="/pesquisa">← Voltar à pesquisa</a><div class="detail-layout"><div class="detail-image">@if(detail.imageUrl){<img [src]="detail.imageUrl" [alt]="detail.productName"/>}@else{<div class="photo-placeholder photo-placeholder--lg" role="img" [attr.aria-label]="'Imagem não disponível: ' + detail.productName"><span aria-hidden="true">{{categoryIcon(detail.category)}}</span><small>Imagem não disponível</small></div>}</div><div class="detail-copy"><span class="eyebrow">DETALHES DO PRODUTO</span><h1>{{detail.productName}}</h1><p class="detail-brand">Marca: {{detail.brand}}</p><div class="detail-price">{{detail.price | currency:'BRL'}}</div><p class="detail-note">Preço observado na última coleta disponível. Confirme as condições diretamente com o fornecedor.</p><div class="detail-facts"><div><small>Embalagem</small><b>{{detail.packageQuantity}}</b></div><div><small>Preço por unidade</small><b>{{detail.unitPrice}}</b></div><div><small>Categoria</small><b>{{detail.category}}</b></div><div><small>Disponibilidade</small><b>{{detail.availability}}</b></div><div><small>Última coleta</small><b>{{detail.collectedAt}}</b></div><div><small>Fornecedor</small><b>{{detail.supplier}}</b></div></div><a class="primary-link" [href]="detail.productUrl" target="_blank" rel="noopener">Consultar no fornecedor ↗</a></div></div><section class="detail-explanation"><h2>Sobre este produto</h2><p>Esta página reúne os dados individuais da oferta selecionada: identificação, marca, embalagem, preço observado, disponibilidade informada pela fonte e data da coleta. A comparação entre diferentes fornecedores fica na tela específica de comparação.</p></section>
+      } @else {
+        <a class="back-link" routerLink="/pesquisa">← Voltar à pesquisa</a><p class="empty-state">Carregando oferta...</p>
+      }
+    }
+    @case('login'){
+      <div class="auth-layout"><div class="auth-brand"><div class="brand-mark">🛒</div><h1>Comparador<br/><span>Atacadista</span></h1><p>Compare preços, organize suas compras e acompanhe seus produtos favoritos.</p></div>
+        @if(auth.user(); as user){
+          <div class="auth-card"><span class="eyebrow">ÁREA DO COMERCIANTE</span><h2>Olá, {{user.name}}!</h2><p>Você está conectado como {{user.email}}.</p><a class="primary-link" routerLink="/favoritos">Ver meus favoritos</a><button class="secondary-link" type="button" (click)="auth.logout()">Sair</button></div>
+        } @else {
+          <form class="auth-card" (ngSubmit)="submitAuth()">
+            <span class="eyebrow">ÁREA DO COMERCIANTE</span>
+            <h2>{{authMode() === 'login' ? 'Bem-vindo de volta!' : 'Crie sua conta'}}</h2>
+            <p>{{authMode() === 'login' ? 'Acesse sua conta para continuar.' : 'Cadastre-se para salvar seus favoritos.'}}</p>
+            @if(authMode() === 'register'){<label>Nome<input name="name" [(ngModel)]="name" required minlength="2" maxlength="160" autocomplete="name"/></label>}
+            <label>E-mail<input name="email" type="email" [(ngModel)]="email" required maxlength="190" placeholder="seuemail@exemplo.com" autocomplete="email"/></label>
+            <label>Senha<input name="password" type="password" [(ngModel)]="password" required minlength="8" maxlength="72" placeholder="Mínimo de 8 caracteres" [attr.autocomplete]="authMode() === 'login' ? 'current-password' : 'new-password'"/></label>
+            @if(authError()){<p class="empty-state">{{authError()}}</p>}
+            <button class="primary-link" type="submit" [disabled]="authBusy()">{{authMode() === 'login' ? 'Entrar' : 'Cadastrar'}}</button>
+            <button class="secondary-link" type="button" (click)="toggleAuthMode()">{{authMode() === 'login' ? 'Ainda não tenho conta' : 'Já tenho conta'}}</button>
+          </form>
+        }
+      </div>
+    }
+    @case('favorites'){
+      <div class="page-heading"><div><span class="eyebrow">SUA LISTA DE ACOMPANHAMENTO</span><h1>Meus favoritos</h1><p>Reúna produtos que você deseja consultar com frequência.</p></div></div>
+      @if(!auth.user()){
+        <p class="empty-state">Entre na sua conta para salvar e acompanhar seus produtos favoritos. <a routerLink="/login">Entrar ou cadastrar</a></p>
+      } @else if(favorites().length === 0){
+        <p class="empty-state">Você ainda não salvou favoritos. Faça uma pesquisa e use "Salvar nos favoritos" no verso do card.</p>
+      } @else {
+        <div class="favorite-grid">@for(fav of favorites(); track fav.productId){<article class="favorite-card">@if(fav.imageUrl){<img [src]="fav.imageUrl" [alt]="fav.productName"/>}@else{<div class="photo-placeholder photo-placeholder--sm" role="img" [attr.aria-label]="'Imagem não disponível: ' + fav.productName"><span aria-hidden="true">{{categoryIcon(fav.category)}}</span><small>Imagem não disponível</small></div>}<span class="supplier-label">{{fav.category}}</span><h3>{{fav.productName}}</h3><p class="package">{{fav.brand}}</p><a [routerLink]="['/pesquisa']" [queryParams]="{q: fav.productName}">Ver ofertas</a><button type="button" class="fav-toggle" (click)="removeFavorite(fav.productId)">Remover</button></article>}</div>
+      }
+    }
+  }
+</section>

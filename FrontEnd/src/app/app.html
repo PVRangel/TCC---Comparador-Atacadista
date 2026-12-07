@@ -1,0 +1,5 @@
+<div class="app-shell" [class.dark-theme]="darkMode()">
+  <app-navigation [darkMode]="darkMode()" (themeToggle)="toggleTheme()"></app-navigation>
+  <main class="main-content"><router-outlet></router-outlet></main>
+  <footer class="site-footer"><span>© 2026 Comparador Atacadista</span><span>Compare, escolha e economize.</span></footer>
+</div>

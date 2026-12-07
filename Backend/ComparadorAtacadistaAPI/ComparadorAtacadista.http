@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:5000
+@token = COLE_O_TOKEN_AQUI
+
+### Health check
+GET {{baseUrl}}/api/health
+
+### Search products
+GET {{baseUrl}}/api/products/search?q=macarrao
+
+### List collected offers
+GET {{baseUrl}}/api/products
+
+### Product offer details
+GET {{baseUrl}}/api/products/1
+
+### Register
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{ "name": "Maria Silva", "email": "maria@exemplo.com", "password": "senha12345" }
+
+### Login (copie o campo "token" da resposta para @token)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "maria@exemplo.com", "password": "senha12345" }
+
+### Current user
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### List favorites
+GET {{baseUrl}}/api/favorites
+Authorization: Bearer {{token}}
+
+### Add favorite (productId = products.id)
+POST {{baseUrl}}/api/favorites/1
+Authorization: Bearer {{token}}
+
+### Remove favorite
+DELETE {{baseUrl}}/api/favorites/1
+Authorization: Bearer {{token}}

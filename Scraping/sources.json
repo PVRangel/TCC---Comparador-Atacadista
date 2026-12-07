@@ -1,0 +1,14 @@
+{
+  "user_agent": "ComparadorAtacadistaBot/1.0 (pesquisa acadêmica; contato: configurar)",
+  "timeout_seconds": 20,
+  "sources": [
+    {"name":"Assaí Atacadista","enabled":true,"search_url":"","selectors":{"card":"","name":"","price":"","package":"","brand":"","availability":"","link":"","image":""}},
+    {"name":"Atacadão","enabled":true,"search_url":"","selectors":{"card":"","name":"","price":"","package":"","brand":"","availability":"","link":"","image":""}},
+    {"name":"Supermercados BH","enabled":true,"search_url":"","selectors":{"card":"","name":"","price":"","package":"","brand":"","availability":"","link":"","image":""}},
+    {"name":"Atacado Vem","enabled":true,"search_url":"","selectors":{"card":"","name":"","price":"","package":"","brand":"","availability":"","link":"","image":""}},
+    {"name":"OK Superatacado","enabled":true,"search_url":"","selectors":{"card":"","name":"","price":"","package":"","brand":"","availability":"","link":"","image":""}},
+    {"name":"Casagrande Supermercados","enabled":true,"search_url":"","selectors":{"card":"","name":"","price":"","package":"","brand":"","availability":"","link":"","image":""}},
+    {"name":"Soares Atacado","enabled":true,"search_url":"","selectors":{"card":"","name":"","price":"","package":"","brand":"","availability":"","link":"","image":""}},
+    {"name":"Vix Atacado","enabled":true,"search_url":"","selectors":{"card":"","name":"","price":"","package":"","brand":"","availability":"","link":"","image":""}}
+  ]
+}
